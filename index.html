@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cedric Campbell Sintat — IT Technician</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:        #070d1a;
+  --bg2:       #0b1526;
+  --bg3:       #0f1d35;
+  --blue:      #1a6eff;
+  --blue-dim:  #0e3d99;
+  --cyan:      #00d4ff;
+  --text:      #c8d8f0;
+  --text-dim:  #5a7399;
+  --white:     #eef4ff;
+  --card:      #0d1a2e;
+  --border:    #1a2d4d;
+  --mono:      'Space Mono', monospace;
+  --sans:      'DM Sans', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5;
+}
+
+/* ── GRID LINES ── */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(26,110,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,110,255,.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(7,13,26,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-logo{
+  font-family:var(--mono);font-size:.85rem;color:var(--cyan);
+  letter-spacing:.1em;
+}
+
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-family:var(--mono);font-size:.75rem;
+  color:var(--text-dim);text-decoration:none;
+  letter-spacing:.08em;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--cyan);}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 3rem 4rem;
+  max-width:1100px;margin:0 auto;
+}
+
+.hero-tag{
+  font-family:var(--mono);font-size:.75rem;color:var(--cyan);
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp .6s .2s forwards;
+}
+
+.hero-name{
+  font-family:var(--mono);
+  font-size:clamp(2.8rem,7vw,6rem);
+  font-weight:700;
+  color:var(--white);
+  line-height:1.05;
+  margin-bottom:.5rem;
+  opacity:0;animation:fadeUp .6s .35s forwards;
+}
+
+.hero-name span{color:var(--blue);}
+
+.hero-title{
+  font-family:var(--mono);
+  font-size:clamp(1rem,2.5vw,1.4rem);
+  color:var(--cyan);
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp .6s .5s forwards;
+}
+
+.hero-desc{
+  max-width:620px;
+  font-size:1.05rem;
+  color:var(--text);
+  line-height:1.75;
+  margin-bottom:3rem;
+  opacity:0;animation:fadeUp .6s .65s forwards;
+}
+
+.hero-cta{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .6s .8s forwards;
+}
+
+.btn{
+  font-family:var(--mono);font-size:.8rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:.75rem 1.75rem;
+  border-radius:3px;
+  cursor:pointer;text-decoration:none;
+  transition:all .2s;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+
+.btn-primary{
+  background:var(--blue);color:#fff;border:1px solid var(--blue);
+}
+.btn-primary:hover{background:transparent;color:var(--blue);}
+
+.btn-outline{
+  background:transparent;color:var(--cyan);border:1px solid var(--cyan);
+}
+.btn-outline:hover{background:var(--cyan);color:var(--bg);}
+
+.hero-meta{
+  margin-top:4rem;
+  display:flex;gap:3rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .6s 1s forwards;
+}
+
+.hero-meta-item{
+  display:flex;flex-direction:column;gap:.2rem;
+}
+.hero-meta-label{
+  font-family:var(--mono);font-size:.65rem;
+  color:var(--text-dim);letter-spacing:.15em;text-transform:uppercase;
+}
+.hero-meta-value{
+  font-size:.95rem;color:var(--white);font-weight:500;
+}
+
+/* ── SECTION COMMON ── */
+.section-inner{
+  max-width:1100px;margin:0 auto;
+  padding:6rem 3rem;
+}
+
+.section-label{
+  font-family:var(--mono);font-size:.7rem;
+  color:var(--cyan);letter-spacing:.25em;text-transform:uppercase;
+  margin-bottom:1rem;
+}
+
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:600;color:var(--white);
+  margin-bottom:3rem;
+  line-height:1.2;
+}
+
+/* ── ABOUT ── */
+#about{border-top:1px solid var(--border);}
+
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;
+}
+
+.about-text p{
+  color:var(--text);line-height:1.8;margin-bottom:1.2rem;font-size:1rem;
+}
+
+.about-text p strong{color:var(--white);}
+
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+}
+
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:1.5rem;
+  position:relative;overflow:hidden;
+  transition:border-color .3s;
+}
+.stat-card:hover{border-color:var(--blue);}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+}
+.stat-num{
+  font-family:var(--mono);font-size:2rem;
+  color:var(--white);font-weight:700;
+  display:block;margin-bottom:.3rem;
+}
+.stat-label{font-size:.85rem;color:var(--text-dim);}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg2);border-top:1px solid var(--border);}
+
+.skills-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.5rem;
+}
+
+.skill-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:1.5rem;
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.skill-card:hover{
+  border-color:var(--blue);
+  transform:translateY(-3px);
+  box-shadow:0 8px 30px rgba(26,110,255,.15);
+}
+
+.skill-cat{
+  font-family:var(--mono);font-size:.65rem;
+  color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;
+  margin-bottom:.75rem;
+}
+.skill-title{
+  font-size:1rem;font-weight:600;color:var(--white);margin-bottom:.75rem;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.tag{
+  font-family:var(--mono);font-size:.65rem;
+  background:rgba(26,110,255,.12);
+  color:var(--blue);border:1px solid rgba(26,110,255,.25);
+  padding:.2rem .6rem;border-radius:3px;
+  letter-spacing:.05em;
+}
+
+/* ── EXPERIENCE ── */
+#experience{border-top:1px solid var(--border);}
+
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,var(--blue),transparent);
+}
+
+.timeline-item{
+  position:relative;margin-bottom:3rem;
+  opacity:0;transform:translateX(-20px);
+  transition:all .5s;
+}
+.timeline-item.visible{opacity:1;transform:translateX(0);}
+
+.timeline-dot{
+  position:absolute;left:-2.4rem;top:.4rem;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--blue);border:2px solid var(--bg);
+  box-shadow:0 0 0 3px rgba(26,110,255,.3);
+}
+
+.timeline-date{
+  font-family:var(--mono);font-size:.7rem;
+  color:var(--cyan);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.4rem;
+}
+
+.timeline-role{
+  font-size:1.15rem;font-weight:600;color:var(--white);margin-bottom:.2rem;
+}
+
+.timeline-company{
+  font-size:.9rem;color:var(--blue);margin-bottom:.8rem;
+}
+
+.timeline-desc{
+  color:var(--text);font-size:.95rem;line-height:1.7;
+  list-style:none;
+}
+.timeline-desc li{
+  padding:.2rem 0 .2rem 1rem;position:relative;
+}
+.timeline-desc li::before{
+  content:'▸';position:absolute;left:0;color:var(--blue);font-size:.75rem;top:.35rem;
+}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg2);border-top:1px solid var(--border);}
+
+.projects-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:1.5rem;
+}
+
+.project-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:2rem;
+  transition:all .3s;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:1rem;
+}
+.project-card:hover{
+  border-color:var(--cyan);
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(0,212,255,.1);
+}
+
+.project-card::after{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.project-card:hover::after{transform:scaleX(1);}
+
+.project-icon{
+  font-size:2rem;width:3rem;height:3rem;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(26,110,255,.1);border-radius:8px;
+  border:1px solid rgba(26,110,255,.2);
+}
+
+.project-title{
+  font-size:1.05rem;font-weight:600;color:var(--white);
+}
+
+.project-desc{
+  font-size:.9rem;color:var(--text);line-height:1.65;flex:1;
+}
+
+.project-stack{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem;}
+
+/* ── EDUCATION ── */
+#education{border-top:1px solid var(--border);}
+
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+
+.edu-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:2rem;
+  transition:border-color .3s;
+}
+.edu-card:hover{border-color:var(--blue);}
+.edu-card.featured{
+  border-color:var(--blue-dim);
+  background:linear-gradient(135deg,rgba(26,110,255,.06),var(--card));
+}
+
+.edu-year{
+  font-family:var(--mono);font-size:.7rem;
+  color:var(--cyan);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.5rem;
+}
+.edu-degree{
+  font-size:1.05rem;font-weight:600;color:var(--white);margin-bottom:.3rem;
+}
+.edu-school{font-size:.9rem;color:var(--blue);margin-bottom:.8rem;}
+.edu-desc{font-size:.85rem;color:var(--text);line-height:1.6;}
+
+/* ── CONTACT ── */
+#contact{
+  border-top:1px solid var(--border);
+  background:linear-gradient(to bottom,var(--bg),var(--bg2));
+}
+
+.contact-inner{
+  max-width:700px;margin:0 auto;
+  padding:6rem 3rem;text-align:center;
+}
+
+.contact-inner .section-title{margin-bottom:1rem;}
+
+.contact-sub{
+  color:var(--text);font-size:1rem;line-height:1.7;margin-bottom:3rem;
+}
+
+.contact-links{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;
+  margin-bottom:3rem;
+}
+
+.contact-link{
+  display:flex;align-items:center;gap:.6rem;
+  font-family:var(--mono);font-size:.8rem;
+  color:var(--text);text-decoration:none;
+  padding:.75rem 1.5rem;
+  border:1px solid var(--border);border-radius:3px;
+  transition:all .2s;letter-spacing:.05em;
+}
+.contact-link:hover{border-color:var(--cyan);color:var(--cyan);}
+.contact-link .icon{font-size:1rem;}
+
+.availability{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--mono);font-size:.75rem;
+  color:var(--text-dim);letter-spacing:.1em;
+}
+.dot-green{
+  width:8px;height:8px;border-radius:50%;
+  background:#00e676;
+  box-shadow:0 0 8px #00e676;
+  animation:pulse 2s infinite;
+}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:2rem;
+  font-family:var(--mono);font-size:.7rem;
+  color:var(--text-dim);letter-spacing:.1em;
+  border-top:1px solid var(--border);
+  position:relative;z-index:1;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 8px #00e676;}
+  50%{box-shadow:0 0 16px #00e676,0 0 4px #00e676;}
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .6s, transform .6s;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  #hero,.section-inner,.contact-inner{padding-left:1.5rem;padding-right:1.5rem;}
+  .about-grid,.edu-grid{grid-template-columns:1fr;}
+  .hero-meta{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">cedric.campbell // portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">// IT Technician &amp; Systems Administrator</div>
+  <h1 class="hero-name">Cedric<br/><span>Campbell</span><br/>Sintat</h1>
+  <div class="hero-title">Systems · Networks · Microsoft 365 · Active Directory</div>
+  <p class="hero-desc">
+    Bilingual IT professional based in Gatineau–Ottawa. Diploma from Collège La Cité,
+    two years of hands-on experience managing real infrastructure in Cameroon —
+    servers, networks, clients, the whole stack. I fix things, I document things,
+    and I don't panic when it breaks.
+  </p>
+  <div class="hero-cta">
+    <a href="mailto:campbellsintat6@gmail.com" class="btn btn-primary">✉ Get in touch</a>
+    <a href="https://www.linkedin.com/in/cedric-campbell-sintat" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+  </div>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Location</span>
+      <span class="hero-meta-value">Gatineau / Ottawa, Canada</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Languages</span>
+      <span class="hero-meta-value">French (native) · English (professional)</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Status</span>
+      <span class="hero-meta-value" style="color:#00e676;">● Available now</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Phone</span>
+      <span class="hero-meta-value">819 319-4083</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">// 01. About</div>
+    <h2 class="section-title reveal">Who I am</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm someone who genuinely enjoys solving problems — the kind where you have to dig a little before you find the answer. 
+          IT isn't just a job for me; I used to take computers apart just to understand how they worked, and that curiosity never really went away.
+        </p>
+        <p>
+          Working in Cameroon taught me things no classroom can. When you're on-site with a client whose server is down and you have to figure it out 
+          with whatever you've got, you learn to <strong>stay calm, think clearly and get it done</strong>. That experience shaped the way I approach every problem today.
+        </p>
+        <p>
+          Coming to Canada and completing my diploma at <strong>Collège La Cité</strong> put a solid foundation under everything I already knew. 
+          The labs, the tools, the standards — it all clicked. I'm now actively looking for a role in IT support, 
+          systems administration or infrastructure where I can contribute from day one.
+        </p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card">
+          <span class="stat-num">2+</span>
+          <span class="stat-label">Years professional experience</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">3</span>
+          <span class="stat-label">IT roles held</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">DEC</span>
+          <span class="stat-label">Diploma — Collège La Cité</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">FR/EN</span>
+          <span class="stat-label">Fully bilingual</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">// 02. Skills</div>
+    <h2 class="section-title reveal">Technical Stack</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card reveal">
+        <div class="skill-cat">Systems</div>
+        <div class="skill-title">Operating Systems</div>
+        <div class="skill-tags">
+          <span class="tag">Windows Server 2016/2019</span>
+          <span class="tag">Windows 10/11</span>
+          <span class="tag">Linux Ubuntu</span>
+          <span class="tag">iOS</span>
+          <span class="tag">Android</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-cat">Networking</div>
+        <div class="skill-title">Network & Infrastructure</div>
+        <div class="skill-tags">
+          <span class="tag">TCP/IP</span>
+          <span class="tag">DNS</span>
+          <span class="tag">DHCP</span>
+          <span class="tag">VLANs</span>
+          <span class="tag">Inter-VLAN Routing</span>
+          <span class="tag">Cisco Routers/Switches</span>
+          <span class="tag">VPN</span>
+          <span class="tag">Wireshark</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-cat">Identity & Access</div>
+        <div class="skill-title">IAM & Microsoft 365</div>
+        <div class="skill-tags">
+          <span class="tag">Active Directory</span>
+          <span class="tag">GPO</span>
+          <span class="tag">OUs</span>
+          <span class="tag">Office 365</span>
+          <span class="tag">Exchange Online</span>
+          <span class="tag">License Management</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-cat">Virtualization</div>
+        <div class="skill-title">Virtual Environments</div>
+        <div class="skill-tags">
+          <span class="tag">VMware</span>
+          <span class="tag">VirtualBox</span>
+          <span class="tag">VM Snapshots</span>
+          <span class="tag">Cloning</span>
+          <span class="tag">Azure (in progress)</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-cat">Monitoring</div>
+        <div class="skill-title">Surveillance & Diagnostics</div>
+        <div class="skill-tags">
+          <span class="tag">Netdata</span>
+          <span class="tag">Sysinternals</span>
+          <span class="tag">Lansweeper</span>
+          <span class="tag">Log Analysis</span>
+          <span class="tag">Wireshark</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-cat">Automation</div>
+        <div class="skill-title">Scripting & Automation</div>
+        <div class="skill-tags">
+          <span class="tag">PowerShell</span>
+          <span class="tag">Bash</span>
+          <span class="tag">AD Automation</span>
+          <span class="tag">Task Scheduling</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-cat">Development</div>
+        <div class="skill-title">Web Development</div>
+        <div class="skill-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">PHP</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-cat">Tools</div>
+        <div class="skill-title">ITSM & Productivity</div>
+        <div class="skill-tags">
+          <span class="tag">ServiceNow</span>
+          <span class="tag">MS VISIO</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Microsoft Teams</span>
+          <span class="tag">Documentation</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">// 03. Experience</div>
+    <h2 class="section-title reveal">Work History</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jan 2022 — Jan 2023</div>
+        <div class="timeline-role">Systems & Network Administrator</div>
+        <div class="timeline-company">IBS Integrated Binary Système · Douala, Cameroon</div>
+        <ul class="timeline-desc">
+          <li>Managed systems and network infrastructure for multiple clients — servers, workstations, network equipment.</li>
+          <li>Built and configured servers running Windows Server 2016/2019 from scratch to production.</li>
+          <li>Deployed routers, switches and structured cabling across client sites.</li>
+          <li>Administered Active Directory daily: accounts, groups, GPOs, OUs and access rights.</li>
+          <li>Ran Office 365 for clients: licenses, mailboxes, user access management.</li>
+          <li>Performed security audits and delivered concrete vulnerability recommendations.</li>
+          <li>Maintained full IT asset inventory and hardware lifecycle tracking.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Apr 2021 — Dec 2021</div>
+        <div class="timeline-role">IT Maintenance Technician</div>
+        <div class="timeline-company">ABS Africa Business Services · Douala, Cameroon</div>
+        <ul class="timeline-desc">
+          <li>Preventive and corrective maintenance on workstations, peripherals and servers.</li>
+          <li>Installed and configured local area networks — cabling, routers and switches.</li>
+          <li>Monitored company servers and client workstations, resolved incidents L1 and L2.</li>
+          <li>Contributed to the ongoing evolution of the company IT environment.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2020</div>
+        <div class="timeline-role">Web Developer & IT Asset Assistant (Internship)</div>
+        <div class="timeline-company">Nexttel Cameroon · Douala, Cameroon</div>
+        <ul class="timeline-desc">
+          <li>Built a fully functional chatbot for the company website — HTML, CSS, PHP, JavaScript.</li>
+          <li>Managed deployment, testing, go-live and production administration.</li>
+          <li>Assisted with physical IT asset inventories and asset register maintenance.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">// 04. Projects</div>
+    <h2 class="section-title reveal">What I've Built</h2>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-icon">🌐</div>
+        <div class="project-title">Network & Security Lab</div>
+        <p class="project-desc">
+          Designed and deployed a full simulated network environment with VLANs, inter-VLAN routing 
+          and security policies under Windows Server 2019. Integrated Active Directory with GPO 
+          for centralized access management — real enterprise conditions, simulated environment.
+        </p>
+        <div class="project-stack">
+          <span class="tag">Windows Server 2019</span>
+          <span class="tag">VLANs</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">GPO</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">📊</div>
+        <div class="project-title">Infrastructure Monitoring Setup</div>
+        <p class="project-desc">
+          Deployed Netdata on Ubuntu Server for real-time monitoring of CPU, RAM, network 
+          and disk resources. Analyzed system logs to identify abnormal behavior and 
+          diagnose performance degradation — built the habit of reading what the system is telling you.
+        </p>
+        <div class="project-stack">
+          <span class="tag">Ubuntu Server</span>
+          <span class="tag">Netdata</span>
+          <span class="tag">Log Analysis</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">⚡</div>
+        <div class="project-title">PowerShell AD Automation</div>
+        <p class="project-desc">
+          Built an interactive PowerShell script for automated Active Directory user and group 
+          management. Automated system info collection (CPU, memory, storage, BIOS, network config) 
+          and added Windows service management and workstation troubleshooting functions.
+        </p>
+        <div class="project-stack">
+          <span class="tag">PowerShell</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Windows</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🤖</div>
+        <div class="project-title">Web Chatbot — Nexttel Cameroon</div>
+        <p class="project-desc">
+          Designed, built and deployed a fully functional chatbot integrated into Nexttel's 
+          company website. Handled the full lifecycle: development, testing, go-live and 
+          ongoing production administration. Real project, real users, real stakes.
+        </p>
+        <div class="project-stack">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">PHP</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Production</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">// 05. Education</div>
+    <h2 class="section-title reveal">Academic Background</h2>
+    <div class="edu-grid reveal">
+
+      <div class="edu-card featured">
+        <div class="edu-year">Sept 2023 — Apr 2025</div>
+        <div class="edu-degree">Diploma of College Studies (DCS)</div>
+        <div class="edu-school">Computer Systems Technology · Collège La Cité, Ottawa, ON</div>
+        <div class="edu-desc">
+          Full program covering technical support, networking, server administration, security 
+          and virtualization. Hands-on labs with industry tools: Lansweeper, Netdata, VISIO, 
+          Sysinternals, Wireshark. Active Directory, VMware, cybersecurity — all applied.
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="edu-card">
+          <div class="edu-year">2022</div>
+          <div class="edu-degree">Bachelor's in Systems & Network Administration</div>
+          <div class="edu-school">IUT de Douala · Cameroon</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-year">2022 — 2023</div>
+          <div class="edu-degree">Master's in IT Systems Management</div>
+          <div class="edu-school">University of Douala · Cameroon (incomplete)</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-year">In progress</div>
+          <div class="edu-degree">Microsoft Azure Fundamentals (AZ-900)</div>
+          <div class="edu-school">Certification · Self-study</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="text-align:center;">// 06. Contact</div>
+    <h2 class="section-title reveal">Let's talk</h2>
+    <p class="contact-sub reveal">
+      I'm actively looking for an IT support, systems administration or infrastructure role 
+      in the Gatineau–Ottawa area. If you're hiring or know someone who is — let's have a conversation.
+    </p>
+    <div class="contact-links reveal">
+      <a href="mailto:campbellsintat6@gmail.com" class="contact-link">
+        <span class="icon">✉</span> campbellsintat6@gmail.com
+      </a>
+      <a href="tel:8193194083" class="contact-link">
+        <span class="icon">📞</span> 819 319-4083
+      </a>
+      <a href="https://www.linkedin.com/in/cedric-campbell-sintat" target="_blank" class="contact-link">
+        <span class="icon">💼</span> LinkedIn
+      </a>
+    </div>
+    <div class="availability reveal">
+      <div class="dot-green"></div>
+      Available immediately · Gatineau / Ottawa · Class 5 licence
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Cedric Campbell Sintat · IT Technician · Gatineau–Ottawa · 2025</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .timeline-item').forEach(el => {
+  observer.observe(el);
+});
+
+// Staggered skill cards
+document.querySelectorAll('.skill-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.07) + 's';
+});
+
+// Staggered project cards
+document.querySelectorAll('.project-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.1) + 's';
+});
+</script>
+</body>
+</html>
